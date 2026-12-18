@@ -37,9 +37,10 @@ def convert_csv_to_trace_payload(csv_file_path: str,
                                                                          vehicle_speed=vehicle_speed,
                                                                          force_retain_event_types=force_retain_event_types)
     
-    # Read the csv file using pandas
+    # Read the csv file using pandas. ping_id is read as a string so that
+    # numeric ids (e.g. 1, 2, 3) are not parsed as int and rejected by validation.
     try:
-        df = pd.read_csv(csv_file_path)
+        df = pd.read_csv(csv_file_path, dtype={"ping_id": str})
     except Exception:
         raise InputOutputException(IOErrorMessage.UNABLE_TO_READ_CSV_FILE,
                                    IOErrorCode.FILE_READ_ERROR_CODE)
