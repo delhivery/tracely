@@ -1505,6 +1505,25 @@ def test_convert_csv_to_trace_payload_optional_columns_handling():
     os.remove(temp_csv.name)
 
 
+def test_convert_csv_to_trace_payload_numeric_ping_id():
+    """Test that a numeric ping_id column is read as strings instead of failing validation."""
+
+    # Create a temporary CSV file
+    with tempfile.NamedTemporaryFile(delete=False, suffix='.csv', mode='w') as temp_csv:
+        temp_csv.write("latitude,longitude,timestamp,ping_id\n")
+        temp_csv.write("1,2,3,1\n")
+        temp_csv.write("4,5,6,2\n")
+        temp_csv.write("7,8,9,007\n")
+        temp_csv.close()
+
+    payload = convert_csv_to_trace_payload(temp_csv.name)
+    trace = payload["trace"]
+    assert [ping["ping_id"] for ping in trace] == ["1", "2", "007"]
+
+    # Clean up the temporary file
+    os.remove(temp_csv.name)
+
+
 def test_convert_csv_to_trace_payload_with_invalid_latitude():
     """Test that ValidationException is raised when CSV file has invalid latitude."""
 

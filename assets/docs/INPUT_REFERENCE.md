@@ -100,5 +100,9 @@ the CSV happens to already have a column literally named `metadata`, it's
 renamed internally and nested as `metadata["metadata"]` so it doesn't
 collide with the dict itself.
 
+**`ping_id` is read as a string.** A `ping_id` column is always parsed as
+text, so numeric ids like `1` or `007` become `"1"` and `"007"` instead of
+being rejected for not being a `str`.
+
 Raises `InputOutputException` (code `1001`) if the file can't be read, or
 (code `1002`) if a mandatory column is missing.
